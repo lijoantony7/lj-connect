@@ -5,7 +5,7 @@ LjConnect is a static portfolio with no server-side accounts, database, payments
 - HTTPS-only hosting through GitHub Pages.
 - An early Content Security Policy in each HTML page: deny by default, allow only same-origin scripts, styles and images, block inline code, outbound fetch connections, form submissions, embedded content and base URL changes.
 - No-referrer policy and noreferrer links to GitHub.
-- The FAQ accepts bounded text, renders with textContent, uses an allowlist for response links and keeps a limited in-memory conversation. It does not send queries to a server.
+- Ask Lj accepts bounded text, renders with textContent, uses known catalogue and curated resource links, and keeps a limited in-memory conversation. The deployed default has no AI endpoint and does not send queries to a server.
 - The engineering lab uses synthetic data. Its permission and routing simulations are educational, not actual access controls. Bookmark storage contains only predefined demo identifiers.
 - No sensitive information or credentials should be added to the repository or the site.
 
@@ -21,3 +21,5 @@ Review changes before publishing. Keep the site dependency-free where possible; 
 The portfolio search uses a fixed public catalogue and safe DOM text rendering; it makes no network requests. The demo verification and CI checks validate specific properties of the public website only; they are not a penetration test.
 
 Roadmap progress stores only allowlisted phase IDs in browser localStorage. It does not use an account, synchronize or transmit information. Learning links go to third-party sites only when a visitor opens them and use noreferrer/noopener. Labs use bounded synthetic inputs; the new checks are not penetration tests.
+
+An optional external AI gateway is prepared in ai-gateway/ but is disabled and not deployed. Activation requires a verified free-plan account, exact endpoint CSP allowlist, secret storage, quota and abuse review, and explicit visitor consent. The gateway accepts only bounded general-chat input and fixed model routes; its quota records daily pseudonymous counters, not chat transcripts. Origin checking is not authentication or complete bot protection. External providers have their own data policies.

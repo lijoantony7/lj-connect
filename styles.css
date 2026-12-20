@@ -18,3 +18,25 @@
 @media(max-width:600px){.road-grid,.glossary-list{grid-template-columns:1fr}.phase-item summary,.concept-details>summary{padding:12px}.phase-body,.concept-body{padding:5px 12px 13px}}
 
 @media(max-width:920px){.header-inner{height:62px}.menu-toggle{display:block}.header-inner nav{display:none;position:absolute;left:0;right:0;top:62px;background:#0c1422;border-bottom:1px solid var(--line);padding:10px 16px;flex-direction:column;align-items:stretch;max-height:calc(100vh - 62px);overflow:auto}.header-inner nav.open{display:flex}.header-inner nav a,.search-toggle{padding:10px 15px;text-align:left}.header-inner nav .mobile-contact{display:block}}
+
+/* Ask Lj assistant */
+#chat{width:min(760px,calc(100vw - 24px));max-width:none;max-height:min(820px,calc(100dvh - 24px));padding:0;overflow:hidden;border:1px solid #43516d;border-radius:19px;background:#101827;color:var(--text)}
+#chat[open]{display:flex;flex-direction:column}
+#chat.ask-full{width:min(1120px,calc(100vw - 16px));height:calc(100dvh - 16px);max-height:none}
+#chat .chat-header{gap:10px;flex-shrink:0}
+.ask-controls{display:flex;gap:6px;margin-left:auto}
+.ask-tool{font:600 12px var(--font);border:1px solid #43516d;color:var(--accent);background:#17243a;border-radius:7px;padding:5px 9px}
+.ask-tool:hover{background:#263a60}
+.ask-settings{display:flex;gap:8px 12px;align-items:center;flex-wrap:wrap;padding:10px 18px;border-bottom:1px solid var(--line);font-size:13px}
+.ask-settings select{background:#17243a;color:var(--text);border:1px solid #526382;border-radius:7px;font:inherit;padding:6px 9px}
+.ask-consent{display:flex;align-items:center;gap:5px;color:var(--muted);flex:1 1 290px}
+.ask-notice{font-size:12px;color:var(--muted);margin:0;flex-basis:100%}
+#chat .thread{flex:1;min-height:120px;max-height:52dvh;overflow:auto;padding:18px;scroll-behavior:auto}
+#chat.ask-full .thread{max-height:none}
+.ask-answer{max-width:94%;white-space:normal;overflow-wrap:anywhere}
+.ask-origin{display:block;color:#afc0ff;font-size:11px;font-weight:650;margin-bottom:7px}
+.ask-text{white-space:pre-wrap;margin:0 0 9px;color:var(--text);line-height:1.55}
+.ask-sources{display:flex;flex-direction:column;gap:5px;padding:7px 0 11px;font-size:13px}
+.ask-sources a{color:#b6c5ff;text-decoration:underline;text-underline-offset:3px}
+#chat .quick{flex-shrink:0}#chat form{flex-shrink:0}
+@media(max-width:520px){#chat .chat-header{padding:12px}.ask-settings{padding:9px 12px}.ask-controls{gap:4px}#chat .thread{padding:12px;max-height:43dvh}.ask-answer{max-width:100%}#chat.ask-full .thread{max-height:none}}

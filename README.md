@@ -4,9 +4,9 @@ Privacy-first, multi-page developer portfolio. Static HTML, CSS and JavaScript, 
 
 - Home, projects, individual project details, career, ideas and contact pages
 - Responsive shared navigation and project filters
-- Local rule-based portfolio FAQ (not a live chat service)
+- Ask Lj: contextual public-knowledge retrieval with five chat modes; optional external AI gateway prepared but not deployed
 - Seven engineering case studies with conceptual architecture views, trade-offs and proposed verification checks
-- Four browser-based demonstrations with synthetic data (`lab.html`): role policy, routing, bookmarks and heat diffusion
+- Nine browser-based demonstrations with synthetic data (`lab.html`)
 - No private source code, project data, or claimed benchmark results included
 
 ## Run locally
@@ -32,3 +32,6 @@ Run `node --test tests/site.test.cjs` from the repository root with Node.js 20+.
 
 ## Knowledge hub
 The engineering reference includes 24 concept explanations and knowledge checks, a searchable glossary, project resources and eight roadmaps with 53 phases. Roadmap completion is stored locally on the device. Labs include illustrative gradient descent, least-squares regression, sorting, index lookup and round-robin distribution in addition to the earlier simulations. These are educational examples, not private project source or production benchmarks.
+
+## Ask Lj
+The assistant retrieves 84 public knowledge entries from engineering concepts, roadmap phases and project summaries. It displays source links, retains only an in-page conversation, and offers clear history, expand and copy controls. General AI remains disabled until the optional [Cloudflare gateway](ai-gateway/README.md) is securely deployed and verified. No external chat messages are sent in the current site configuration.
