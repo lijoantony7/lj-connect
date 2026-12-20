@@ -20,3 +20,12 @@ GitHub Pages can serve the root of the main branch. All navigation and assets us
 ## Security
 
 See [SECURITY.md](SECURITY.md) for the security model, reporting guidance and hosting limitations.
+
+## Explore
+- [Build](https://lijoantony7.github.io/lj-connect/projects.html) — experiments and case studies.
+- [Engineer](https://lijoantony7.github.io/lj-connect/engineering.html) — trade-offs and architectural reasoning.
+- [Experiment](https://lijoantony7.github.io/lj-connect/lab.html) — interactive demos and executable checks.
+- [Learn](https://lijoantony7.github.io/lj-connect/learn.html) — learning roadmap and technical notes.
+
+## Verification
+Run `node --test tests/site.test.cjs` from the repository root with Node.js 20+. Tests check local navigation, baseline security rules, FAQ privacy and demonstration logic. They do not assess private projects or guarantee security.

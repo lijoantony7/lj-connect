@@ -17,3 +17,5 @@ Use the professional contact link on the site to send a private description of t
 
 ## Maintenance
 Review changes before publishing. Keep the site dependency-free where possible; recheck CSP compatibility whenever adding scripts, embeds, forms or remote resources. Protect the GitHub account with multi-factor authentication or a passkey and keep recovery codes secure. Never store secrets or personal data in public Git history.
+
+The portfolio search uses a fixed public catalogue and safe DOM text rendering; it makes no network requests. The demo verification and CI checks validate specific properties of the public website only; they are not a penetration test.

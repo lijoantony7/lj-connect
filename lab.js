@@ -8,8 +8,22 @@ return {target:route,status:200,body:route==="User API"?{id:42,name:"Demo User"}
 const n=20;
 function initialGrid(right){return Array.from({length:n},(_,y)=>Array.from({length:n},(_,x)=>x===0?20:x===n-1?right:y===0?15:y===n-1?5:20));}
 function stepGrid(grid){let next=grid.map(row=>row.slice()),delta=0;for(let y=1;y<n-1;y++)for(let x=1;x<n-1;x++){next[y][x]=(grid[y-1][x]+grid[y+1][x]+grid[y][x-1]+grid[y][x+1])/4;delta=Math.max(delta,Math.abs(next[y][x]-grid[y][x]));}return {next,delta};}
+function verifyDemos(){
+const grid=initialGrid(80),previous=JSON.stringify(grid),step=stepGrid(grid);
+return [
+["Member cannot approve membership",!permission("member","approve")],
+["Manager can approve membership",permission("manager","approve")],
+["Unknown role is denied",!permission("unknown","read")],
+["Known route returns 200",routeRequest("/api/users/42",true).status===200],
+["Unknown route returns 404",routeRequest("/api/products/7",true).status===404],
+["Unavailable service returns 503",routeRequest("/api/orders/1001",false).status===503],
+["Heat iteration preserves fixed boundaries",step.next.every((row,y)=>row[0]===grid[y][0]&&row[n-1]===grid[y][n-1])&&step.next[0].every((v,x)=>v===grid[0][x])&&step.next[n-1].every((v,x)=>v===grid[n-1][x])],
+["Heat iteration leaves previous grid unchanged",JSON.stringify(grid)===previous],
+["Interior cell uses four-neighbour average",step.next[1][1]===(grid[0][1]+grid[2][1]+grid[1][0]+grid[1][2])/4]
+]}
 function init(){
 const $=id=>document.getElementById(id);
+$("run-checks").addEventListener("click",()=>{const results=verifyDemos(),list=$("check-results");list.replaceChildren();for(const [label,pass] of results){const item=document.createElement("li");item.textContent=(pass?"PASS · ":"FAIL · ")+label;item.className=pass?"allowed":"denied";list.append(item)}$("check-summary").textContent=results.filter(r=>r[1]).length+" of "+results.length+" checks passed"});
 function check(){let allowed=permission($("role").value,$("action").value);$("permission-result").textContent=allowed?"Allowed · 200":"Denied · 403";$("permission-result").className=allowed?"allowed":"denied";$("permission-explanation").textContent=allowed?"The illustrative policy grants this role the requested action.":"The illustrative policy does not grant this role the requested action.";}
 $("check").addEventListener("click",check);$("role").addEventListener("change",check);$("action").addEventListener("change",check);check();
 function route(){const r=routeRequest($("route").value,$("availability").value==="up");$("target-service").textContent=r.target;$("route-result").textContent="HTTP "+r.status+" "+({200:"OK",404:"Not Found",503:"Service Unavailable"}[r.status])+"\n"+JSON.stringify(r.body,null,2);}
