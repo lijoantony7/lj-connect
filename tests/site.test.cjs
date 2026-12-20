@@ -7,7 +7,7 @@ const read=name=>fs.readFileSync(path.join(root,name),'utf8');
 const pages=fs.readdirSync(root).filter(p=>p.endsWith('.html'));
 test('static pages retain security metadata, accessible search labels and unique IDs',()=>{
  for(const file of pages){const html=read(file);
-  assert.match(html,/<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none';/);
+  assert.match(html,/<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https:\/\/193\.123\.184\.111; base-uri 'none'; form-action 'none';/);
   assert.match(html,/<meta name="referrer" content="no-referrer">/);
   assert.doesNotMatch(html,/<script(?![^>]*\bsrc=)[^>]*>/i);
   assert.doesNotMatch(html,/<[^>]+\s(on[a-z]+|style)\s*=/i);
@@ -65,7 +65,7 @@ test('Ask Lj retrieves public concept and roadmap information, and routes unknow
  assert.match(askRoute('Where does Lj live?','General AI','index.html').answer,/personal information/);
  assert.equal(askRoute('What is the capital of France?','Auto','index.html').kind,'cloud');
  assert.equal(askRoute('Explain gradient descent','General AI','lab.html').kind,'cloud');
- assert.match(app,/const ASK_ENDPOINT="";/);
+ assert.match(app,/const ASK_ENDPOINT="https:\/\/193\.123\.184\.111\/ask-lj\/chat";/);
  assert.match(app,/if\(!consent.checked\)/);
 });
 test('gateway rejects malformed requests, portfolio questions, methods, and origins; disabled by default',async()=>{
@@ -84,7 +84,7 @@ test('gateway rejects malformed requests, portfolio questions, methods, and orig
 test('the old WebLLM route no longer offers model downloads',()=>{
  const page=read('local-ai/index.html');assert.match(page,/download has been retired/);assert.doesNotMatch(page,/<script|wasm-unsafe-eval|Load model/i);assert.doesNotMatch(read('app.js'),/Open on-device AI|ASK_ON_DEVICE/);
 });
-test('Oracle gateway uses the public knowledge catalogue and requires a configured endpoint',()=>{
+test('Oracle gateway uses the public knowledge catalogue and verified endpoint',()=>{
  const app=read('app.js'),kb=new Function(app.slice(app.indexOf('const askKnowledge='),app.indexOf('const searchDialog='))+'return askKnowledge;')();
  const data=JSON.parse(read('oracle-gateway/knowledge.json'));assert.equal(Object.keys(data).length,84);for(const [title,body,href] of kb)assert.deepEqual(data[href],{title,body});
  assert.match(read('oracle-gateway/server.py'),/MODEL = "openrouter\/free"/);assert.match(read('oracle-gateway/server.py'),/127\.0\.0\.1/);

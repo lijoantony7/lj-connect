@@ -1,6 +1,6 @@
 # Ask Lj on Oracle Cloud
 
-This lightweight Python gateway is designed for an existing VM, not a new paid instance. It uses OpenRouter's fixed free-model router. The portfolio stays on GitHub Pages. The gateway is deliberately disabled until HTTPS, account and API-key setup are verified.
+This lightweight Python gateway is designed for an existing VM, not a new paid instance. It uses OpenRouter's fixed free-model router. The portfolio stays on GitHub Pages. The deployed gateway uses HTTPS with a short-lived Let’s Encrypt IP certificate and an automatic renewal timer. API keys remain on the server. The procedure below documents setup and safe reconfiguration.
 
 ## Before deployment
 
@@ -27,7 +27,7 @@ Run the local tests first: `cd oracle-gateway && python3 -m unittest -v test_ser
 - The backend binds to loopback, admits only exact CORS origin, JSON and allowlisted modes/roles/topic IDs; no client-selected model or tools.
 - Fixed free provider route, no paid fallback, 550 output tokens, bounded request/response, 30 attempted calls/day globally, 5/client/day and 2/client/minute (UTC); two simultaneous inference calls. SQLite persists quotas across restarts. Daily pseudonymous HMAC client keys are stored, not chat prompts or raw IP addresses. Platform logs and provider privacy policies are separate.
 - OpenRouter receives the bounded question, recent general conversation and relevant curated public reference notes after consent. No private repository, personal account or VM data enters the model context. Provider data-collection deny is requested; if no compatible provider is available, requests fail closed. Models may be inaccurate, rate-limited or unavailable.
-- API keys remain server-side. GitHub Pages stays local-only until an exact endpoint is configured. The old WebLLM download route is retired.
+- API keys remain server-side. GitHub Pages allows just the exact configured HTTPS gateway origin and local fallback without consent. The old WebLLM download route is retired.
 - Free provider limits may change. Do not upgrade or incur charges without explicit approval.
 
 Official documentation: https://docs.oracle.com/en-us/iaas/Content/FreeTier/freetier.htm · https://openrouter.ai/collections/free-models · https://letsencrypt.org/2026/03/11/shorter-certs-certbot

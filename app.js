@@ -44,7 +44,7 @@ const conceptInput=document.getElementById("concept-filter");if(conceptInput){co
 const glossaryInput=document.getElementById("glossary-filter");if(glossaryInput)glossaryInput.addEventListener("input",()=>{const q=glossaryInput.value.trim().toLowerCase().slice(0,100);document.querySelectorAll("[data-glossary]").forEach(item=>item.hidden=!item.dataset.glossary.toLowerCase().includes(q))});
 
 // Ask Lj: public knowledge retrieval and an optional, explicitly enabled model gateway.
-const ASK_ENDPOINT=""; // Enable only after the Oracle HTTPS endpoint is deployed and verified.
+const ASK_ENDPOINT="https://193.123.184.111/ask-lj/chat"; // Public HTTPS gateway; never embed API keys.
 const ASK_MODES=['Auto','Portfolio','General AI','Coding','Learn','Interview','Project Advisor'];
 const askStop=new Set('a an the is are was were what how why when can could would should do does did it this that to for of in on and or with about me i you please explain tell show learn learning give example examples help start want know more'.split(' '));
 function askTokens(value){return String(value).toLowerCase().match(/[a-z0-9]+(?:[+#]+)?/g)?.filter(x=>!askStop.has(x))||[]}
@@ -76,7 +76,7 @@ const expand=node('button','ask-tool','Expand');expand.type='button';expand.setA
 const clear=node('button','ask-tool','Clear');clear.type='button';clear.addEventListener('click',()=>{version++;controller?.abort();remoteTurns=[];lastTopic='';thread.replaceChildren();welcome();field.value='';field.focus()});controls.append(clear,expand);header.insertBefore(controls,document.getElementById('close-chat'));
 const settings=node('div','ask-settings');const modeLabel=node('label','','Chat mode');modeLabel.htmlFor='ask-mode';const select=node('select');select.id='ask-mode';for(const name of ASK_MODES){const option=node('option','',name);option.value=name;select.append(option)}settings.append(modeLabel,select);
 const consentLabel=node('label','ask-consent');const consent=node('input');consent.type='checkbox';consent.disabled=!ASK_ENDPOINT;consentLabel.append(consent,document.createTextNode(' Allow cloud AI for this conversation.'));settings.append(consentLabel);
-const privacyNotice=node('p','ask-notice',ASK_ENDPOINT?'Portfolio answers stay local. Cloud AI sends your question, recent chat context and relevant public topic IDs to the gateway and OpenRouter. Avoid personal or confidential data.':'No downloads are required. The cloud model is not connected yet; the public engineering knowledge assistant is available.');settings.append(privacyNotice);header.after(settings);
+const privacyNotice=node('p','ask-notice',ASK_ENDPOINT?'Portfolio answers stay local. With consent, your question and recent cloud chat are sent to OpenRouter via our gateway, together with relevant public learning notes. Avoid personal or confidential data. Free usage is limited.':'No downloads are required. The cloud model is not connected yet; the public engineering knowledge assistant is available.');settings.append(privacyNotice);header.after(settings);
 consent.addEventListener('change',()=>{if(!consent.checked){version++;controller?.abort();remoteTurns=[]}});
 field.maxLength=1000;field.placeholder='Ask about a project or technical topic…';form.querySelector('label').textContent='Your question';
 function welcome(){const p=node('p','bot','Hi! I can explain projects, engineering concepts and learning paths using LjConnect’s public knowledge. Choose a mode or try a suggested question.');thread.append(p)}
@@ -105,7 +105,7 @@ async function askQuestion(raw){
   const response=await fetch(ASK_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},credentials:'omit',referrerPolicy:'no-referrer',body:JSON.stringify({consent:true,mode:mode==='Auto'?'General AI':mode,messages,topics:mode==='General AI'?[]:route.matches.map(x=>x.href)}),signal:controller.signal});
   if(!response.ok)throw Error('Unavailable');const data=await response.json();if(typeof data.answer!=='string'||!data.answer.trim())throw Error('Empty');
   if(current!==version)return;const answer=data.answer.slice(0,6000);remoteTurns=[...messages,{role:'assistant',content:answer.slice(0,1000)}].slice(-4);
-  appendAnswer(answer,'Cloud AI · OpenRouter · may be inaccurate',fallback?.links||[]);
+  appendAnswer(answer,'Cloud AI · OpenRouter · may be inaccurate',fallback?.links?.map(link=>({...link,title:'Related resource: '+link.title}))||[]);
  }catch{if(current===version)fallbackAnswer('Cloud AI is temporarily unavailable or its free usage limit has been reached.')}
  finally{clearTimeout(timer);pending.remove();busy=false;controller=null;submit.disabled=false}
 
