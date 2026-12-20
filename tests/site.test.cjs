@@ -54,19 +54,19 @@ test('search catalogue points only to existing pages and anchors',()=>{
 test('new labs verify optimisation, regression, sorting, lookup and balancing',()=>{const checks=new Function(read('practice.js')+'\nreturn practiceChecks();')();assert.equal(checks.length,10);for(const [label,pass] of checks)assert.equal(pass,true,label)});
 test('roadmap local progress accepts only known IDs and handles malformed input',()=>{const parse=new Function(read('roadmaps.js')+'\nreturn readProgress;')();const allowed=new Set(['a-1','b-1']);assert.deepEqual(parse('["a-1","a-1","x",42]',allowed),['a-1']);assert.deepEqual(parse('not json',allowed),[]);assert.deepEqual(parse('{"a":1}',allowed),[]);assert.deepEqual(parse(' '.repeat(6000),allowed),[]);const page=read('learn.html');const ids=[...page.matchAll(/data-phase="([^"]+)"/g)].map(x=>x[1]);assert.equal(ids.length,53);assert.equal(new Set(ids).size,53)});
 
-test('Ask Lj retrieves public concept and roadmap information, and routes unknown questions to on-device AI',()=>{
+test('Ask Lj retrieves public concept and roadmap information, and routes unknown questions to cloud AI with local fallback',()=>{
  const app=read('app.js');const reply=app.slice(0,app.indexOf('const nav='));
  const kb=app.slice(app.indexOf('const askKnowledge='),app.indexOf('const searchDialog='));
- const logic=app.slice(app.indexOf('const ASK_ON_DEVICE='),app.indexOf("const box=document.getElementById('chat')"));
+ const logic=app.slice(app.indexOf('const ASK_ENDPOINT='),app.indexOf("const box=document.getElementById('chat')"));
  const {askRoute,askKnowledge}=new Function(reply+kb+logic+'return {askRoute,askKnowledge};')();
  assert.equal(askKnowledge.length,84);
- const ml=askRoute('Explain differentiation','Learn','learn.html');assert.equal(ml.kind,'local');assert.match(ml.answer,/derivative/);assert.ok(ml.links.some(x=>x.href.startsWith('https://')));
+ const ml=askRoute('Explain differentiation','Learn','learn.html');assert.equal(ml.kind,'cloud');assert.match(ml.fallback.answer,/derivative/);assert.ok(ml.fallback.links.some(x=>x.href.startsWith('https://')));
  assert.match(askRoute('What is SOLID?','Auto','engineering.html').answer,/separation of concerns/i);
  assert.match(askRoute('Where does Lj live?','General AI','index.html').answer,/personal information/);
- assert.equal(askRoute('What is the capital of France?','Auto','index.html').kind,'ondevice');
- assert.equal(askRoute('Explain gradient descent','General AI','lab.html').kind,'ondevice');
- assert.match(app,/const ASK_ON_DEVICE="local-ai\/index.html";/);
- assert.ok(!app.includes("fetch(ASK_ENDPOINT"));
+ assert.equal(askRoute('What is the capital of France?','Auto','index.html').kind,'cloud');
+ assert.equal(askRoute('Explain gradient descent','General AI','lab.html').kind,'cloud');
+ assert.match(app,/const ASK_ENDPOINT="";/);
+ assert.match(app,/if\(!consent.checked\)/);
 });
 test('gateway rejects malformed requests, portfolio questions, methods, and origins; disabled by default',async()=>{
  const {default:worker,validate}=await import('../ai-gateway/worker.mjs');
@@ -81,23 +81,11 @@ test('gateway rejects malformed requests, portfolio questions, methods, and orig
  assert.equal((await worker.fetch(request('OPTIONS'),{})).headers.get('Access-Control-Allow-Origin'),'https://lijoantony7.github.io');
 });
 
-test('WebLLM is opt-in, pinned to two models, and isolated from portfolio pages',async()=>{
- const crypto=require('node:crypto');
- const page=read('local-ai/index.html'),script=read('local-ai/local-ai.mjs'),app=read('app.js');
- assert.match(page,/script-src 'self' 'wasm-unsafe-eval';/);
- assert.match(page,/worker-src 'self';/);assert.match(page,/id="load-model"[^>]*disabled/);
- assert.doesNotMatch(page,/<script(?![^>]*\bsrc=)[^>]*>/i);
- assert.match(script,/load.addEventListener\('click',start\)/);
- assert.match(script,/navigator.gpu.requestAdapter/);
- assert.match(script,/worker.terminate\(\)/);
- assert.doesNotMatch(script,/\bfetch\s*\(/);
- assert.match(app,/Open on-device AI/);
- const {MODELS,appConfig,buildMessages}=await import('../local-ai/model-config.mjs');
- assert.equal(Object.keys(MODELS).length,2);
- for(const m of appConfig.model_list){assert.match(m.model,/\/resolve\/[0-9a-f]{40}\/$/);assert.match(m.model_lib,/\/[0-9a-f]{40}\//);assert.match(m.integrity.config,/^sha256-/);assert.match(m.integrity.model_lib,/^sha256-/);assert.equal(m.integrity.onFailure,'error')}
- assert.equal(buildMessages([], 'test').at(-1).content,'test');
- assert.equal(buildMessages([], 'x'.repeat(3000)).at(-1).content.length,1200);
- assert.equal(crypto.createHash('sha256').update(fs.readFileSync(path.join(root,'local-ai/webllm-v0289.js'))).digest('hex'),'b2e7444247ea54146974a5a8c528cae67e06bacf9768eb5d937dcadfae3ed19c');
- const vendor=await import('../local-ai/webllm-v0289.js');
- for(const api of ['CreateWebWorkerMLCEngine','WebWorkerMLCEngineHandler','deleteModelAllInfoInCache'])assert.equal(typeof vendor[api],'function');
+test('the old WebLLM route no longer offers model downloads',()=>{
+ const page=read('local-ai/index.html');assert.match(page,/download has been retired/);assert.doesNotMatch(page,/<script|wasm-unsafe-eval|Load model/i);assert.doesNotMatch(read('app.js'),/Open on-device AI|ASK_ON_DEVICE/);
+});
+test('Oracle gateway uses the public knowledge catalogue and requires a configured endpoint',()=>{
+ const app=read('app.js'),kb=new Function(app.slice(app.indexOf('const askKnowledge='),app.indexOf('const searchDialog='))+'return askKnowledge;')();
+ const data=JSON.parse(read('oracle-gateway/knowledge.json'));assert.equal(Object.keys(data).length,84);for(const [title,body,href] of kb)assert.deepEqual(data[href],{title,body});
+ assert.match(read('oracle-gateway/server.py'),/MODEL = "openrouter\/free"/);assert.match(read('oracle-gateway/server.py'),/127\.0\.0\.1/);
 });

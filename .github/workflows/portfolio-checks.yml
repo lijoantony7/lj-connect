@@ -18,3 +18,6 @@ jobs:
           persist-credentials: false
       - name: Run automated checks
         run: node --test tests/site.test.cjs
+
+      - name: Verify Oracle gateway (mock provider)
+        run: cd oracle-gateway && python3 -m unittest -v test_server

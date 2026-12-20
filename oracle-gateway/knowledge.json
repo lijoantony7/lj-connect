@@ -1,0 +1,338 @@
+{
+  "engineering.html#oop": {
+    "title": "Object-oriented programming",
+    "body": "What it means: Organise state and behaviour around objects; encapsulation protects invariants and interfaces define contracts.\n\nPractical example: An Order object should reject invalid quantities rather than allowing any UI to edit its state.\n\nLimitations & trade-offs: Inheritance can create tight coupling. Prefer composition when behaviour can be assembled independently."
+  },
+  "engineering.html#solid": {
+    "title": "SOLID & separation of concerns",
+    "body": "What it means: Five design principles encourage focused responsibilities, substitutable implementations and dependency abstractions.\n\nPractical example: Separate a price calculator from a persistence adapter, so tax rules can be tested without a database.\n\nLimitations & trade-offs: More interfaces are not automatically better; add boundaries where change or testing benefits justify them."
+  },
+  "engineering.html#data-structures": {
+    "title": "Data structures & complexity",
+    "body": "What it means: Structures organise data; algorithmic complexity describes growth of work as input size increases.\n\nPractical example: Use a map for direct identifier lookup, a queue for work waiting to be processed and a list for ordered records.\n\nLimitations & trade-offs: Hash maps use memory and have worst-case behaviour; Big O is not elapsed time."
+  },
+  "engineering.html#algorithms": {
+    "title": "Algorithms & correctness",
+    "body": "What it means: Algorithms are stepwise procedures. Correctness requires that outputs satisfy the intended contract for allowed inputs.\n\nPractical example: Sort an array, then verify output order and that all original values remain present.\n\nLimitations & trade-offs: A faster algorithm on paper may be slower for small inputs due to overhead."
+  },
+  "engineering.html#layers": {
+    "title": "Layered architecture",
+    "body": "What it means: Separate presentation, application rules, domain and persistence as appropriate; dependencies should have a clear direction.\n\nPractical example: A .NET API receives requests, a service validates an operation and a repository persists records.\n\nLimitations & trade-offs: Extra layers cost mapping, coordination and maintenance. Do not layer for its own sake."
+  },
+  "engineering.html#modular": {
+    "title": "Modular monolith vs microservices",
+    "body": "What it means: A modular monolith uses internal module boundaries in one deployment; microservices deploy separately and communicate over a network.\n\nPractical example: An ordering app may start with catalogue, order and payment modules, then split only if independent scaling or ownership justifies it.\n\nLimitations & trade-offs: Independent deployment adds network failures, observability and data consistency problems."
+  },
+  "engineering.html#patterns": {
+    "title": "Repository, Strategy & Factory patterns",
+    "body": "What it means: A repository abstracts data operations; Strategy encapsulates replaceable behaviour; Factory centralises object creation.\n\nPractical example: Choose a pricing strategy for a scenario; keep how data is retrieved out of the calculation.\n\nLimitations & trade-offs: Do not wrap every database operation in generic abstractions if they obscure useful features."
+  },
+  "engineering.html#gateway": {
+    "title": "API gateway & load balancing",
+    "body": "What it means: A gateway routes API requests behind one entry point; a load balancer distributes requests across available instances.\n\nPractical example: Send user routes to User API, order routes to Order API, then distribute requests between healthy replicas.\n\nLimitations & trade-offs: The gateway is an extra dependency; routing does not replace downstream authorisation or resilience."
+  },
+  "engineering.html#resilience": {
+    "title": "Resilience, retries & idempotency",
+    "body": "What it means: Resilience limits failure propagation. Idempotency makes retrying an operation safe when its intended effects have already occurred.\n\nPractical example: Use an order-submission identifier so a retried request does not create another order.\n\nLimitations & trade-offs: Retries without limits or backoff can increase overload; a retry may be unsafe for non-idempotent operations."
+  },
+  "engineering.html#normalisation": {
+    "title": "Normalisation & relational modelling",
+    "body": "What it means: Represent facts with clear keys and relationships. Normalisation reduces duplicated facts and inconsistent updates.\n\nPractical example: Customers, orders and order lines are distinct tables connected by keys.\n\nLimitations & trade-offs: Some query workloads benefit from deliberate denormalisation, but maintaining consistency becomes harder."
+  },
+  "engineering.html#transactions": {
+    "title": "Transactions & concurrency",
+    "body": "What it means: A transaction groups changes into one unit; rollback prevents partially completed operations. Isolation controls interaction between concurrent operations.\n\nPractical example: An inventory update and order creation should either both succeed or be rolled back.\n\nLimitations & trade-offs: Stricter isolation can reduce concurrency; correctness depends on the database and selected isolation level."
+  },
+  "engineering.html#indexing": {
+    "title": "Indexes & query performance",
+    "body": "What it means: Indexes store searchable key structures that can reduce the number of records examined for selective lookups.\n\nPractical example: Searching by a unique order ID can use an index instead of examining each row.\n\nLimitations & trade-offs: Indexes consume storage, add write cost and may not be useful for low-selectivity queries."
+  },
+  "engineering.html#rest": {
+    "title": "REST API design & HTTP",
+    "body": "What it means: HTTP methods, resource URLs, representations and status codes create a consistent request/response contract.\n\nPractical example: GET /orders/42 reads a resource; a creation endpoint validates input and returns an appropriate status.\n\nLimitations & trade-offs: REST does not itself provide authorisation; avoid exposing detailed errors or internal implementation."
+  },
+  "engineering.html#state": {
+    "title": "Local state & persistence",
+    "body": "What it means: Transient UI state lives during interaction; durable state must survive a reload or app restart.\n\nPractical example: Keep a timer in memory and save only completed workout records; store bookmark IDs rather than entire objects.\n\nLimitations & trade-offs: Local persistence may be lost, unavailable or inconsistent across devices; sensitive data needs extra protection."
+  },
+  "engineering.html#testing": {
+    "title": "Unit, integration & system testing",
+    "body": "What it means: Unit checks isolate logic; integration checks combine components; system tests verify behaviour across the full application.\n\nPractical example: Test a permission rule as a unit, then exercise the protected API as an integration test.\n\nLimitations & trade-offs: Passing selected tests proves only their assertions; automated checks cannot guarantee correctness."
+  },
+  "engineering.html#cicd": {
+    "title": "CI/CD & version control",
+    "body": "What it means: Continuous integration merges and verifies changes regularly; delivery automates preparation, deployment may require approvals.\n\nPractical example: Run syntax, links and behaviour checks in GitHub Actions before deciding to release.\n\nLimitations & trade-offs: A test workflow is not a production gate unless deployment depends on its result."
+  },
+  "engineering.html#containers": {
+    "title": "Containerisation & environments",
+    "body": "What it means: Images describe application files and dependencies; containers run an image with configuration and runtime isolation.\n\nPractical example: Package a .NET API in a container, then run separate services using their own configuration.\n\nLimitations & trade-offs: Persistent data and credentials should not be embedded in images; containers still share underlying host risks."
+  },
+  "engineering.html#auth": {
+    "title": "Authentication & authorisation",
+    "body": "What it means: Authentication establishes identity; authorisation decides which resources and actions that identity may access.\n\nPractical example: A member can view events but only a manager can approve membership; the server checks every request.\n\nLimitations & trade-offs: Permissions must be scoped to resources and default-denied where appropriate; UI-only controls are insufficient."
+  },
+  "engineering.html#validation": {
+    "title": "Input validation & safe output",
+    "body": "What it means: Validate inputs against accepted types, bounds and allowed operations; encode output for its rendering context.\n\nPractical example: A portfolio search uses a fixed catalogue and textContent rather than interpreting visitor text as HTML.\n\nLimitations & trade-offs: Validation alone cannot replace parameterised database queries, output encoding or access control."
+  },
+  "engineering.html#performance": {
+    "title": "Performance measurement & profiling",
+    "body": "What it means: Measure latency, throughput and resource usage using comparable workloads before optimising.\n\nPractical example: Run the same-size heat grid with identical boundaries, then compare repeated runs rather than single anecdotes.\n\nLimitations & trade-offs: Parallel overhead and caching change results; a browser toy is not an industry benchmark."
+  },
+  "engineering.html#regression": {
+    "title": "Regression & features",
+    "body": "What it means: Regression estimates continuous outputs using input features; a polynomial transformation can represent nonlinear relationships.\n\nPractical example: For y=x²+2, include x² as a feature; compare predictions on unseen x values.\n\nLimitations & trade-offs: More features or polynomial degree can overfit; training error alone is insufficient."
+  },
+  "engineering.html#gradient-descent": {
+    "title": "Gradient descent & loss",
+    "body": "What it means: Loss measures prediction error; gradients describe how loss changes with each parameter. Updates move against the gradient.\n\nPractical example: For f(w)=(w−3)², its gradient is 2(w−3). Update w←w−α·2(w−3).\n\nLimitations & trade-offs: A small learning rate can converge slowly; a large one may oscillate or diverge."
+  },
+  "engineering.html#model-evaluation": {
+    "title": "Model evaluation & leakage",
+    "body": "What it means: Train on one data split, tune on validation data and evaluate final performance using unseen test data.\n\nPractical example: Fit preprocessing only on training data, then transform validation/test data using the training-derived settings.\n\nLimitations & trade-offs: Unrepresentative or leaked test data can produce misleading scores."
+  },
+  "engineering.html#agents": {
+    "title": "LLMs, retrieval & agents",
+    "body": "What it means: An LLM predicts text tokens; retrieval adds relevant external context; an agent chooses actions with explicit tools and state.\n\nPractical example: A document helper retrieves a public source and returns a summary with references; tool calls use bounded, validated parameters.\n\nLimitations & trade-offs: Generated text may be wrong; retrieved content is untrusted and tools need permissions and approvals."
+  },
+  "learn.html#ai-ml-phase-1": {
+    "title": "Algebra, functions & graphs",
+    "body": "What to learn: Variables, equations, slope, intercept, polynomial functions and plotting.\n\nPractise: Plot y=2x+1 and y=x²+2; explain what changes when the coefficients change."
+  },
+  "learn.html#ai-ml-phase-2": {
+    "title": "Differentiation & optimisation",
+    "body": "What to learn: Limits, derivatives, partial derivatives and chain rule; a derivative describes rate of change.\n\nPractise: Calculate d(x²)/dx=2x and show why a negative gradient step moves toward a minimum."
+  },
+  "learn.html#ai-ml-phase-3": {
+    "title": "Linear algebra",
+    "body": "What to learn: Vectors, matrices, dot products, matrix multiplication and feature vectors.\n\nPractise: Compute w·x+b by hand for two features; repeat in NumPy."
+  },
+  "learn.html#ai-ml-phase-4": {
+    "title": "Probability & statistics",
+    "body": "What to learn: Distributions, mean, variance, conditional probability, sampling and correlation.\n\nPractise: Compare the mean and variance of two synthetic datasets; distinguish correlation from causation."
+  },
+  "learn.html#ai-ml-phase-5": {
+    "title": "Python & data preparation",
+    "body": "What to learn: Arrays, DataFrames, missing values, encoding and features/labels.\n\nPractise: Read a small synthetic CSV, identify missing values and split features from labels."
+  },
+  "learn.html#ai-ml-phase-6": {
+    "title": "Traditional supervised ML",
+    "body": "What to learn: Linear/polynomial regression, classification, decision trees and k-nearest neighbours.\n\nPractise: Fit linear and polynomial models to simulated data; compare errors on unseen examples."
+  },
+  "learn.html#ai-ml-phase-7": {
+    "title": "Loss & gradient descent",
+    "body": "What to learn: MSE, learning rate, batch updates, convergence and regularisation.\n\nPractise: Run the gradient lab; compare small and large learning rates and explain overshooting."
+  },
+  "learn.html#ai-ml-phase-8": {
+    "title": "Model evaluation & unsupervised ML",
+    "body": "What to learn: Train/validation/test split, cross-validation, precision/recall, clustering and data leakage.\n\nPractise: Evaluate a classifier with a confusion matrix and explain why test results may differ from training."
+  },
+  "learn.html#ai-ml-phase-9": {
+    "title": "Deep learning",
+    "body": "What to learn: Neurons, activation functions, layers, backpropagation, tensors and optimisation.\n\nPractise: Train a small network on a toy dataset; compare training and validation loss."
+  },
+  "learn.html#ai-ml-phase-10": {
+    "title": "LLMs & generative AI",
+    "body": "What to learn: Tokenisation, embeddings, attention, transformers, context windows and inference.\n\nPractise: Inspect token counts and compare outputs from a local model using different prompts."
+  },
+  "learn.html#ai-ml-phase-11": {
+    "title": "AI agents & RAG",
+    "body": "What to learn: Structured tool calls, retrieval, workflow state, evaluation, permissions and human approval.\n\nPractise: Build a small agent that retrieves public documentation and returns a source link; test invalid inputs."
+  },
+  "learn.html#computer-science-phase-1": {
+    "title": "Computational thinking",
+    "body": "What to learn: Decomposition, algorithms, conditionals, loops and pseudocode.\n\nPractise: Write pseudocode for validating an order and test boundary conditions."
+  },
+  "learn.html#computer-science-phase-2": {
+    "title": "Programming & memory",
+    "body": "What to learn: Variables, functions, recursion, references and memory representation.\n\nPractise: Implement a recursive and iterative factorial; compare their limitations."
+  },
+  "learn.html#computer-science-phase-3": {
+    "title": "Data structures",
+    "body": "What to learn: Arrays, lists, stacks, queues, maps, trees and graphs.\n\nPractise: Implement a queue and map, then explain which is appropriate for a lookup."
+  },
+  "learn.html#computer-science-phase-4": {
+    "title": "Algorithms & complexity",
+    "body": "What to learn: Searching, sorting, Big O, average/worst cases and trade-offs.\n\nPractise: Compare sorting algorithms using identical data; count comparisons instead of assuming runtime."
+  },
+  "learn.html#computer-science-phase-5": {
+    "title": "Systems & networks",
+    "body": "What to learn: Processes, threads, files, client/server messages, HTTP and concurrency.\n\nPractise: Trace a browser request from client to server and describe failure points."
+  },
+  "learn.html#computer-science-phase-6": {
+    "title": "Software problem solving",
+    "body": "What to learn: Requirements, tests, decomposition and documentation.\n\nPractise: Build a small command-line program with meaningful edge-case tests."
+  },
+  "learn.html#dotnet-phase-1": {
+    "title": "C# fundamentals",
+    "body": "What to learn: Types, variables, methods, collections, exceptions and generics.\n\nPractise: Create an inventory model with a collection and validated quantities."
+  },
+  "learn.html#dotnet-phase-2": {
+    "title": "OOP & SOLID",
+    "body": "What to learn: Encapsulation, interfaces, composition, dependency inversion and separation of concerns.\n\nPractise: Split calculation rules from console output and verify logic independently."
+  },
+  "learn.html#dotnet-phase-3": {
+    "title": "ASP.NET Core Web API",
+    "body": "What to learn: HTTP methods, routing, controllers/minimal APIs, middleware and configuration.\n\nPractise: Create a small product CRUD API with validation and clear status codes."
+  },
+  "learn.html#dotnet-phase-4": {
+    "title": "Data access",
+    "body": "What to learn: EF Core entities, relationships, migrations, LINQ and transactions.\n\nPractise: Persist products and orders; test a rollback scenario."
+  },
+  "learn.html#dotnet-phase-5": {
+    "title": "Authentication & authorisation",
+    "body": "What to learn: Identity, claims, policies, least privilege and server-side validation.\n\nPractise: Implement two roles in a sample API and test that disallowed actions fail."
+  },
+  "learn.html#dotnet-phase-6": {
+    "title": "Testing & architecture",
+    "body": "What to learn: Unit/integration tests, dependency injection, layers and modular boundaries.\n\nPractise: Test a pricing rule and a failed API request; document when layers add value."
+  },
+  "learn.html#dotnet-phase-7": {
+    "title": "Deployment & reliability",
+    "body": "What to learn: Configuration, logging, Docker, CI and safe secret handling.\n\nPractise: Containerise your sample API and run its tests on every push."
+  },
+  "learn.html#angular-phase-1": {
+    "title": "Web foundations",
+    "body": "What to learn: Semantic HTML, responsive CSS, accessibility, JavaScript and DOM events.\n\nPractise: Build a keyboard-accessible form and validate its inputs."
+  },
+  "learn.html#angular-phase-2": {
+    "title": "TypeScript",
+    "body": "What to learn: Types, interfaces, functions, generics and asynchronous operations.\n\nPractise: Model a typed product and write a safe transformation."
+  },
+  "learn.html#angular-phase-3": {
+    "title": "Angular core",
+    "body": "What to learn: Components, templates, inputs, outputs, dependency injection and rendering.\n\nPractise: Build a product list with reusable components."
+  },
+  "learn.html#angular-phase-4": {
+    "title": "Navigation & forms",
+    "body": "What to learn: Routes, reactive forms, validation and user feedback.\n\nPractise: Create listing/detail pages plus a validated form."
+  },
+  "learn.html#angular-phase-5": {
+    "title": "Data & state",
+    "body": "What to learn: HTTP clients, Observables, signals, errors and loading states.\n\nPractise: Load data from a demo API and handle empty/error cases."
+  },
+  "learn.html#angular-phase-6": {
+    "title": "Testing & accessibility",
+    "body": "What to learn: Component tests, keyboard navigation, responsive layout and meaningful labels.\n\nPractise: Test a form submission and verify it with keyboard-only interaction."
+  },
+  "learn.html#database-phase-1": {
+    "title": "Data modelling & SQL",
+    "body": "What to learn: Tables, keys, joins, filters, aggregation and normalisation.\n\nPractise: Design customers, orders and order lines; write joins and grouped totals."
+  },
+  "learn.html#database-phase-2": {
+    "title": "Constraints & relationships",
+    "body": "What to learn: Primary/foreign keys, uniqueness, validation and referential integrity.\n\nPractise: Reject duplicate order IDs and invalid foreign keys."
+  },
+  "learn.html#database-phase-3": {
+    "title": "Transactions & concurrency",
+    "body": "What to learn: Atomicity, consistency, isolation, durability, conflicting updates.\n\nPractise: Simulate a transfer and demonstrate rollback when validation fails."
+  },
+  "learn.html#database-phase-4": {
+    "title": "Indexes & query plans",
+    "body": "What to learn: B-tree intuition, selectivity, composite indexes and write overhead.\n\nPractise: Compare an indexed and sequential lookup; inspect an execution plan in a real database."
+  },
+  "learn.html#database-phase-5": {
+    "title": "Application data access",
+    "body": "What to learn: ORM mapping, migrations, eager/lazy loading and N+1 queries.\n\nPractise: Use EF Core to load records without repeatedly querying related entities."
+  },
+  "learn.html#database-phase-6": {
+    "title": "Reliability & maintenance",
+    "body": "What to learn: Backups, recovery tests, access control and schema evolution.\n\nPractise: Document a safe migration and test restoring a synthetic dataset."
+  },
+  "learn.html#devops-phase-1": {
+    "title": "CLI & version control",
+    "body": "What to learn: Files, environment variables, commits, branches, merging and remotes.\n\nPractise: Use a branch to change a small program, review the diff and revert safely."
+  },
+  "learn.html#devops-phase-2": {
+    "title": "Build and testing",
+    "body": "What to learn: Build outputs, repeatable environments and automated checks.\n\nPractise: Run tests using a single documented command."
+  },
+  "learn.html#devops-phase-3": {
+    "title": "Containers",
+    "body": "What to learn: Images, containers, volumes, networks and configuration.\n\nPractise: Containerise a toy API; explain the difference between an image and container."
+  },
+  "learn.html#devops-phase-4": {
+    "title": "CI/CD pipelines",
+    "body": "What to learn: Workflow triggers, jobs, steps, permissions, artifacts and deployment approval.\n\nPractise: Create a read-only test workflow and fail it intentionally with a broken test."
+  },
+  "learn.html#devops-phase-5": {
+    "title": "Cloud fundamentals",
+    "body": "What to learn: IaaS, PaaS, SaaS, shared responsibility, managed services and scaling.\n\nPractise: Draw a deployment with a frontend, API and database; identify cost and security boundaries."
+  },
+  "learn.html#devops-phase-6": {
+    "title": "Operations & resilience",
+    "body": "What to learn: Logging, metrics, health checks, rollbacks, secrets and failure recovery.\n\nPractise: Write a runbook for an unavailable dependency, keeping credentials out of logs."
+  },
+  "learn.html#mobile-phase-1": {
+    "title": "Language & app basics",
+    "body": "What to learn: Kotlin basics, Android Studio, app entry points and platform terminology.\n\nPractise: Build a simple Android screen with a working button."
+  },
+  "learn.html#mobile-phase-2": {
+    "title": "UI & navigation",
+    "body": "What to learn: Compose UI, layouts, state, navigation and accessible controls.\n\nPractise: Make a two-screen list and detail experience."
+  },
+  "learn.html#mobile-phase-3": {
+    "title": "Lifecycle & state",
+    "body": "What to learn: Configuration changes, activity lifecycle, ViewModels and state restoration.\n\nPractise: Rotate or reopen a test app and check which state survives."
+  },
+  "learn.html#mobile-phase-4": {
+    "title": "Data & networking",
+    "body": "What to learn: REST, asynchronous requests, local persistence and error handling.\n\nPractise: Fetch synthetic records, save favourites locally and simulate offline mode."
+  },
+  "learn.html#mobile-phase-5": {
+    "title": "Architecture & testing",
+    "body": "What to learn: UI/data boundaries, unit and UI tests, device permissions and release checks.\n\nPractise: Test a bookmark feature and verify that denied permissions are handled."
+  },
+  "learn.html#system-design-phase-1": {
+    "title": "Requirements & capacity",
+    "body": "What to learn: Functional/non-functional requirements, constraints, workload and failure assumptions.\n\nPractise: Estimate requests per second for a synthetic ordering service."
+  },
+  "learn.html#system-design-phase-2": {
+    "title": "Application structures",
+    "body": "What to learn: Monoliths, modular monoliths, layered architecture and microservices.\n\nPractise: Draw alternative designs for a small shop; compare their operational cost."
+  },
+  "learn.html#system-design-phase-3": {
+    "title": "Communication & routing",
+    "body": "What to learn: Synchronous/asynchronous messaging, gateways and load balancing.\n\nPractise: Trace an API request and simulate an unavailable service."
+  },
+  "learn.html#system-design-phase-4": {
+    "title": "Data & consistency",
+    "body": "What to learn: Partitioning, caching, replication, eventual consistency and transaction boundaries.\n\nPractise: Describe a duplicate-order scenario and propose a consistent update rule."
+  },
+  "learn.html#system-design-phase-5": {
+    "title": "Reliability & security",
+    "body": "What to learn: Timeouts, retries, circuit breakers, idempotency, observability and least privilege.\n\nPractise: Design a retry-safe order submission and choose meaningful monitoring indicators."
+  },
+  "learn.html#system-design-phase-6": {
+    "title": "Design review",
+    "body": "What to learn: Decision records, alternatives, trade-offs, quality attributes and verification.\n\nPractise: Write a one-page architecture decision and a test plan before building a prototype."
+  },
+  "project-all-clubs.html": {
+    "title": "All Clubs",
+    "body": "A club and community management concept with membership, roles, events and approval workflows.\n\nLearning focus: Modular architecture, flexible access controls and relationships between business features.\n\nApproach: This project was developed as a personal learning exercise to explore a software idea and its engineering trade-offs.\n\nProblem: How can a club manage memberships, events and approvals without putting every rule in the interface?\n\nApproach: A central API is a natural place to validate requests and apply membership rules. Angular handles interaction; EF Core and SQL Server represent persistent relationships.\n\nImplementation considerations: Member, manager and admin actions have different expected permissions. A useful design is to keep membership state and permission decisions separate from display logic.\n\nVerification plan: A prototype should verify that a member cannot edit events without the appropriate policy. The role lab tests an illustrative policy, not the private API."
+  },
+  "project-fin-commander.html": {
+    "title": "My Fin Commander",
+    "body": "A personal experiment in modelling accounts, transactions, goals and reporting.\n\nLearning focus: Layered architecture, domain modelling, validation and unit testing.\n\nApproach: This project was developed as a personal learning exercise to explore a software idea and its engineering trade-offs.\n\nProblem: How can account activity, transactions and goals be represented consistently?\n\nApproach: Separate the user interface, application use cases and domain rules from persistence so that changes to the presentation do not automatically change business rules.\n\nImplementation considerations: A transaction concept has an amount, account and status. Separate validation, domain calculations and persistence so financial invariants remain testable.\n\nVerification plan: Try invalid or duplicate transactions and confirm that any failed change leaves the data consistent. This is a suggested plan, not a published result."
+  },
+  "project-heat-simulation.html": {
+    "title": "Parallel Heat Simulation",
+    "body": "A comparison of serial and parallel heat simulation performance.\n\nLearning focus: Parallel computation, runtime measurement and how grid size and thread count affect performance.\n\nApproach: Compared computational approaches and analysed runtime rather than building a commercial product.\n\nProblem: How do grid size and thread count affect the runtime of a numerical heat simulation?\n\nApproach: The experiment compares serial computation with OpenMP parallel execution; SLURM provides a way to schedule runs and collect runtime observations.\n\nImplementation considerations: Jacobi iterations compute a separate next grid from four neighbouring values in the previous grid. The parallel sweep can assign independent cells to workers.\n\nVerification plan: Check fixed boundaries, convergence and unchanged prior grid. Compare like-for-like runtime measurements; the browser demo is not an OpenMP benchmark."
+  },
+  "project-microservices.html": {
+    "title": "Microservices",
+    "body": "Separate user and order services connected through an API gateway.\n\nLearning focus: Service boundaries, routing, containerisation and communication between services.\n\nApproach: This project was developed as a personal learning exercise to explore a software idea and its engineering trade-offs.\n\nProblem: How can a client reach separate user and order services through a single entry point?\n\nApproach: A YARP gateway provides a routing boundary between clients and the .NET services. Docker allows the components to be run in separate containers.\n\nImplementation considerations: Clients call a route, the YARP gateway selects a target service, and that service owns its own business logic. Docker supports separate process environments.\n\nVerification plan: Verify valid routes, unknown routes and unavailable targets. The public routing lab returns simulated statuses; no private service is exposed."
+  },
+  "project-smart-village.html": {
+    "title": "Smart Village",
+    "body": "A vehicle-entry concept exploring QR confirmation and role-specific workflows.\n\nLearning focus: Local data persistence, access control and workflow design.\n\nApproach: This project was developed as a personal learning exercise to explore a software idea and its engineering trade-offs.\n\nProblem: How can a mobile workflow record a vehicle entry and confirm it without unnecessary manual steps?\n\nApproach: The concept combines an Angular interface with Capacitor and local SQLite storage. A vehicle entry moves through a QR confirmation and a guard-facing workflow.\n\nImplementation considerations: Distinguish scanned ID, authorised confirmation and persisted entry. Consider a stable reference for detecting repeat submissions without silently overwriting records.\n\nVerification plan: Test repeated scans, missing confirmation and reopening local state. These are proposed verification cases."
+  },
+  "project-gym-tracker.html": {
+    "title": "Gym Tracker",
+    "body": "An application for logging workouts, tracking sessions and viewing progress.\n\nLearning focus: Application state, local persistence, timers and reporting.\n\nApproach: This project was developed as a personal learning exercise to explore a software idea and its engineering trade-offs.\n\nProblem: How can a workout session be recorded without interrupting the activity itself?\n\nApproach: The Angular and Capacitor concept separates workout entry, session state, rest timing and progress from local SQLite persistence.\n\nImplementation considerations: Represent an active workout separately from the completed history. Avoid saving incomplete session state as a finished workout accidentally.\n\nVerification plan: Verify timer restart and interrupted sessions, and check that completed records remain readable after reload."
+  },
+  "project-astronomy.html": {
+    "title": "Astronomy Hybrid App",
+    "body": "My contribution to a hybrid application included persisting favourite observations locally.\n\nLearning focus: Bridging Blazor UI with native device storage and maintaining user state.\n\nApproach: My contribution focused on the hybrid application rather than claiming ownership of the entire group project.\n\nProblem: How can bookmarked observations remain available after a hybrid app is reopened?\n\nApproach: My contribution focused on the hybrid app: a Blazor interface invokes a .NET service that bridges to MAUI native preferences for local bookmarks.\n\nImplementation considerations: The contribution involved storing favourite observation IDs locally. Keeping identifiers separate avoids copying full observation records and makes toggle logic direct.\n\nVerification plan: Toggle an item twice, then reopen the app. The browser bookmark lab demonstrates the principle with localStorage rather than MAUI preferences."
+  }
+}

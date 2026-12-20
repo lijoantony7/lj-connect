@@ -4,7 +4,7 @@ Privacy-first, multi-page developer portfolio. Static HTML, CSS and JavaScript, 
 
 - Home, projects, individual project details, career, ideas and contact pages
 - Responsive shared navigation and project filters
-- Ask Lj: contextual public-knowledge retrieval with five chat modes; optional on-device WebLLM chat without an account
+- Ask Lj: contextual public-knowledge retrieval with five chat modes; prepared Oracle Cloud AI integration without visitor model downloads
 - Seven engineering case studies with conceptual architecture views, trade-offs and proposed verification checks
 - Nine browser-based demonstrations with synthetic data (`lab.html`)
 - No private source code, project data, or claimed benchmark results included
@@ -34,4 +34,4 @@ Run `node --test tests/site.test.cjs` from the repository root with Node.js 20+.
 The engineering reference includes 24 concept explanations and knowledge checks, a searchable glossary, project resources and eight roadmaps with 53 phases. Roadmap completion is stored locally on the device. Labs include illustrative gradient descent, least-squares regression, sorting, index lookup and round-robin distribution in addition to the earlier simulations. These are educational examples, not private project source or production benchmarks.
 
 ## Ask Lj
-The assistant retrieves 84 public knowledge entries from engineering concepts, roadmap phases and project summaries. It displays source links, retains only an in-page conversation, and offers clear history, expand and copy controls. General AI is available on the [on-device AI page](local-ai/index.html) on compatible devices after optional model download. Two pinned Qwen models run in WebLLM without a cloud account or API key. The previous cloud gateway remains disabled.
+The assistant retrieves 84 public knowledge entries from engineering concepts, roadmap phases and project summaries. It displays source links, retains only an in-page conversation, and offers clear history, expand and copy controls. The browser model download has been retired. [The Oracle Cloud gateway](oracle-gateway/README.md) is prepared but disabled until deployment and verification. Portfolio knowledge works without a model download, account or remote API.
