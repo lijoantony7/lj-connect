@@ -22,7 +22,7 @@ test('all local links, assets and fragment targets exist',()=>{
  for(const file of pages){
   for(const [,url] of read(file).matchAll(/\b(?:href|src)="([^"]+)"/g)){
    if(/^(https?:|mailto:)/i.test(url))continue;
-   const [target,fragment]=url.split('#');const local=target.replace(/^\/lj-connect\//,'');
+   const [target,fragment]=url.split('#');const local=target.split('?')[0].replace(/^\/lj-connect\//,'');
    const name=local|| (target?'index.html':file);
    assert.ok(fs.existsSync(path.join(root,name)),file+' → '+url);
    if(fragment&&name.endsWith('.html'))assert.ok(read(name).includes('id="'+fragment+'"'),file+' → '+url);
