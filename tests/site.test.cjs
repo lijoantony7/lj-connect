@@ -101,3 +101,6 @@ test('Oracle gateway uses the public knowledge catalogue and verified endpoint',
  const data=JSON.parse(read('oracle-gateway/knowledge.json'));assert.equal(Object.keys(data).length,84);for(const [title,body,href] of kb)assert.deepEqual(data[href],{title,body});
  assert.match(read('oracle-gateway/server.py'),/MODEL = "openrouter\/free"/);assert.match(read('oracle-gateway/server.py'),/127\.0\.0\.1/);
 });
+
+
+test('every page includes the local LjConnect favicon',()=>{for(const file of [...pages,'local-ai/index.html'])assert.match(read(file),/rel="icon" type="image\/x-icon" href="\/lj-connect\/favicon\.ico\?v=1"/);const icon=fs.readFileSync(path.join(root,'favicon.ico'));assert.equal(icon.readUInt16LE(2),1);assert.equal(icon.readUInt16LE(4),3);assert.deepEqual([icon[6],icon[22],icon[38]],[16,32,48]);});
