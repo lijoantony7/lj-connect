@@ -29,3 +29,6 @@ See [SECURITY.md](SECURITY.md) for the security model, reporting guidance and ho
 
 ## Verification
 Run `node --test tests/site.test.cjs` from the repository root with Node.js 20+. Tests check local navigation, baseline security rules, FAQ privacy and demonstration logic. They do not assess private projects or guarantee security.
+
+## Knowledge hub
+The engineering reference includes 24 concept explanations and knowledge checks, a searchable glossary, project resources and eight roadmaps with 53 phases. Roadmap completion is stored locally on the device. Labs include illustrative gradient descent, least-squares regression, sorting, index lookup and round-robin distribution in addition to the earlier simulations. These are educational examples, not private project source or production benchmarks.

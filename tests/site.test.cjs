@@ -50,3 +50,6 @@ test('search catalogue points only to existing pages and anchors',()=>{
  assert.equal(findPages('zzzz-no-match').length,0);
  for(const [,,target] of catalogue){const [file,hash]=target.split('#');assert.ok(pages.includes(file));if(hash)assert.ok(read(file).includes('id="'+hash+'"'))}
 });
+
+test('new labs verify optimisation, regression, sorting, lookup and balancing',()=>{const checks=new Function(read('practice.js')+'\nreturn practiceChecks();')();assert.equal(checks.length,10);for(const [label,pass] of checks)assert.equal(pass,true,label)});
+test('roadmap local progress accepts only known IDs and handles malformed input',()=>{const parse=new Function(read('roadmaps.js')+'\nreturn readProgress;')();const allowed=new Set(['a-1','b-1']);assert.deepEqual(parse('["a-1","a-1","x",42]',allowed),['a-1']);assert.deepEqual(parse('not json',allowed),[]);assert.deepEqual(parse('{"a":1}',allowed),[]);assert.deepEqual(parse(' '.repeat(6000),allowed),[]);const page=read('learn.html');const ids=[...page.matchAll(/data-phase="([^"]+)"/g)].map(x=>x[1]);assert.equal(ids.length,53);assert.equal(new Set(ids).size,53)});

@@ -19,3 +19,5 @@ Use the professional contact link on the site to send a private description of t
 Review changes before publishing. Keep the site dependency-free where possible; recheck CSP compatibility whenever adding scripts, embeds, forms or remote resources. Protect the GitHub account with multi-factor authentication or a passkey and keep recovery codes secure. Never store secrets or personal data in public Git history.
 
 The portfolio search uses a fixed public catalogue and safe DOM text rendering; it makes no network requests. The demo verification and CI checks validate specific properties of the public website only; they are not a penetration test.
+
+Roadmap progress stores only allowlisted phase IDs in browser localStorage. It does not use an account, synchronize or transmit information. Learning links go to third-party sites only when a visitor opens them and use noreferrer/noopener. Labs use bounded synthetic inputs; the new checks are not penetration tests.
