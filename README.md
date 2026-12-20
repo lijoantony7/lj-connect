@@ -1,2 +1,22 @@
-# lj-connect
-LjConnect · Full-stack developer portfolio
+# LjConnect
+
+Privacy-first, multi-page developer portfolio. Static HTML, CSS and JavaScript, with no framework or backend dependency.
+
+- Home, projects, individual project details, career, ideas and contact pages
+- Responsive shared navigation and project filters
+- Local rule-based portfolio FAQ (not a live chat service)
+- Seven engineering case studies with conceptual architecture views, trade-offs and proposed verification checks
+- Four browser-based demonstrations with synthetic data (`lab.html`): role policy, routing, bookmarks and heat diffusion
+- No private source code, project data, or claimed benchmark results included
+
+## Run locally
+
+Serve the repository root using any static HTTP server. For example, run `python -m http.server 8000` in the repository directory and open `http://localhost:8000`.
+
+## Deploy
+
+GitHub Pages can serve the root of the main branch. All navigation and assets use relative links. No API keys or build environment are required.
+
+## Security
+
+See [SECURITY.md](SECURITY.md) for the security model, reporting guidance and hosting limitations.
