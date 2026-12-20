@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self'; connect-src 'self' https://huggingface.co https://raw.githubusercontent.com https://us.aws.cdn.hf.co https://eu.aws.cdn.hf.co https://cas-bridge.xethub.hf.co https://cdn-lfs.huggingface.co https://cdn-lfs-us-1.hf.co; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; font-src 'none'; media-src 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Optional Ask Lj on-device AI chat. Models run in a compatible browser with no account or API key.">
+<meta name="theme-color" content="#080c15">
+<title>On-device AI | Ask Lj</title>
+<link rel="stylesheet" href="../styles.css?v=3">
+<link rel="stylesheet" href="local-ai.css">
+<script type="module" src="local-ai.mjs"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="local-header"><div class="container local-nav">
+<a class="brand" href="../index.html" aria-label="LjConnect home">Lj<span class="brand-accent">Connect</span></a>
+<a class="button secondary" href="../index.html">← Portfolio</a>
+</div></header>
+<main id="main" class="container local-main">
+<div class="local-heading">
+<div><span class="eyebrow">ASK LJ</span><h1>On-device AI<span class="brand-accent">.</span></h1><p>Have a general conversation or ask a coding question. A small language model runs on your device, not a chat server.</p></div>
+<div id="compatibility" role="status" class="local-compatibility">Checking browser compatibility…</div>
+</div>
+<div class="local-layout">
+<aside class="panel local-settings" aria-labelledby="model-title">
+<h2 id="model-title">AI model</h2>
+<p class="model-intro">Choose a model before starting. No download happens until you press Load model.</p>
+<fieldset id="model-choice"><legend class="sr-only">Select model</legend>
+<label class="model-option"><input type="radio" name="model" value="light" checked><span><strong>Qwen 0.5B</strong><small>Lightweight · ~290 MB download<br>~1 GB estimated GPU memory</small></span></label>
+<label class="model-option"><input type="radio" name="model" value="balanced"><span><strong>Qwen 1.5B</strong><small>Better answers · ~880 MB download<br>~1.6 GB estimated GPU memory</small></span></label>
+</fieldset>
+<div class="model-actions"><button id="load-model" class="button primary" disabled>Load model</button><button id="unload-model" class="button secondary" disabled>Stop / unload</button></div>
+<div class="model-progress"><progress id="progress" value="0" max="1" aria-label="Model loading progress"></progress><p role="status" id="model-status">Model not loaded.</p></div>
+<button id="delete-model" class="ask-tool" disabled>Remove cached model</button>
+<details class="local-info"><summary>Privacy &amp; requirements</summary><p>The model files are downloaded from Hugging Face and GitHub. Those services receive normal download requests, not your chat messages. Inference and conversation run locally. Model files may remain cached in your browser; remove them using the control above. Small models can make mistakes.</p><p>Requires HTTPS, WebGPU and sufficient GPU memory. First load may take several minutes, particularly on mobile or a slow connection.</p></details>
+</aside>
+<section class="panel local-chat" aria-labelledby="chat-title">
+<div class="local-chat-head"><div><h2 id="chat-title">General AI</h2><p id="chat-engine">Model not loaded</p></div><button id="clear-chat" class="ask-tool">Clear chat</button></div>
+<div role="log" aria-live="polite" id="chat-log" class="local-log"><div class="local-message assistant"><span class="ask-origin">Ask Lj · on-device</span><p>Load a model to begin. You can ask general questions, request code examples or explore technical concepts.</p></div></div>
+<div class="local-quick" id="suggestions"><button disabled>Explain REST APIs</button><button disabled>Write a C# example</button><button disabled>Explain machine learning</button></div>
+<form id="local-form"><label class="sr-only" for="prompt">Your message</label><textarea id="prompt" rows="2" maxlength="1200" placeholder="Load a model to begin…" disabled></textarea><button id="send" type="submit" class="button primary" disabled>Send</button><button id="stop" type="button" class="button secondary" disabled>Stop</button></form>
+<p class="local-disclaimer">AI-generated answers may be inaccurate. No live web search. For verified portfolio information, use the <a href="../index.html">portfolio assistant</a>.</p>
+</section>
+</div>
+</main>
+<footer class="footer"><div class="container footer-inner"><span>LjConnect · Ask Lj</span><a href="../learn.html">Learning roadmaps</a></div></footer>
+</body></html>

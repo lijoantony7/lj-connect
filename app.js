@@ -44,7 +44,7 @@ const conceptInput=document.getElementById("concept-filter");if(conceptInput){co
 const glossaryInput=document.getElementById("glossary-filter");if(glossaryInput)glossaryInput.addEventListener("input",()=>{const q=glossaryInput.value.trim().toLowerCase().slice(0,100);document.querySelectorAll("[data-glossary]").forEach(item=>item.hidden=!item.dataset.glossary.toLowerCase().includes(q))});
 
 // Ask Lj: public knowledge retrieval and an optional, explicitly enabled model gateway.
-const ASK_ENDPOINT=""; // Set to the exact deployed HTTPS Worker /chat URL only after verification and CSP update.
+const ASK_ON_DEVICE="local-ai/index.html"; // Optional browser inference; no API endpoint.
 const ASK_MODES=['Auto','Portfolio','General AI','Coding','Learn'];
 const askStop=new Set('a an the is are was were what how why when can could would should do does did it this that to for of in on and or with about me i you please explain tell show learn learning give example examples help start want know more'.split(' '));
 function askTokens(value){return String(value).toLowerCase().match(/[a-z0-9]+(?:[+#]+)?/g)?.filter(x=>!askStop.has(x))||[]}
@@ -62,40 +62,35 @@ function askRoute(question,mode,page,previous=''){
  const roadmap=mode!=='General AI'&&/\broadmap\b/i.test(question)?catalogue.filter(x=>x[2].startsWith('learn.html#')&&!x[2].includes('-phase-')&&askTokens(question).some(t=>askTokens(x[0]).includes(t))):[];if(roadmap.length)return {kind:'local',answer:roadmap[0][1],links:roadmap.map(x=>({title:x[0],href:x[2]}))};
  const matches=askRetrieve(question,page,mode,previous);
  if(mode!=='General AI'&&matches.length){const best=matches[0];return {kind:'local',answer:best.title+'\n\n'+best.body,links:[{title:'Open '+best.title,href:best.href},...best.resources.map(([title,href])=>({title,href})),...matches.slice(1).map(x=>({title:'Related: '+x.title,href:x.href}))],topic:best.title}}
- return {kind:'external',matches};
+ return {kind:'ondevice',matches};
 }
 const box=document.getElementById('chat'),thread=document.getElementById('thread'),field=document.getElementById('message'),form=document.getElementById('question'),quick=document.getElementById('quick');
 const page=(location.pathname.split('/').pop()||'index.html');
-let mode='Auto',lastTopic='',remoteTurns=[],busy=false,version=0;
+let mode='Auto',lastTopic='';
 const node=(tag,cls,label)=>{const el=document.createElement(tag);if(cls)el.className=cls;if(label)el.textContent=label;return el};
 const header=box.querySelector('.chat-header'),status=header.querySelector('p');
-status.textContent=ASK_ENDPOINT?'Knowledge & AI assistant':'Knowledge assistant · AI connection pending';
+status.textContent='Knowledge assistant · on-device AI available';
 const controls=node('div','ask-controls');
 const expand=node('button','ask-tool','Expand');expand.type='button';expand.setAttribute('aria-pressed','false');expand.addEventListener('click',()=>{const full=box.classList.toggle('ask-full');expand.textContent=full?'Minimise':'Expand';expand.setAttribute('aria-pressed',String(full))});
-const clear=node('button','ask-tool','Clear');clear.type='button';clear.addEventListener('click',()=>{version++;remoteTurns=[];lastTopic='';thread.replaceChildren();welcome();field.value='';field.focus()});controls.append(clear,expand);header.insertBefore(controls,document.getElementById('close-chat'));
+const clear=node('button','ask-tool','Clear');clear.type='button';clear.addEventListener('click',()=>{lastTopic='';thread.replaceChildren();welcome();field.value='';field.focus()});controls.append(clear,expand);header.insertBefore(controls,document.getElementById('close-chat'));
 const settings=node('div','ask-settings');const modeLabel=node('label','','Chat mode');modeLabel.htmlFor='ask-mode';const select=node('select');select.id='ask-mode';for(const name of ASK_MODES){const option=node('option','',name);option.value=name;select.append(option)}settings.append(modeLabel,select);
-const consentLabel=node('label','ask-consent');const consent=node('input');consent.type='checkbox';consent.disabled=!ASK_ENDPOINT;consentLabel.append(consent,document.createTextNode(' Allow external AI (your general chat messages go to the AI provider).'));settings.append(consentLabel);
-const privacyNotice=node('p','ask-notice',ASK_ENDPOINT?'Portfolio information stays local. Avoid sharing personal or confidential data.':'General AI is not connected yet. Portfolio and learning answers work on this device.');settings.append(privacyNotice);header.after(settings);
+const localLink=node('a','ask-tool','Open on-device AI');localLink.href=(document.body.dataset.root||'')+ASK_ON_DEVICE;settings.append(localLink);
+const privacyNotice=node('p','ask-notice','Portfolio answers use public knowledge. General AI runs in your browser on compatible devices after an optional model download.');settings.append(privacyNotice);header.after(settings);
 field.maxLength=1000;field.placeholder='Ask about a project or technical topic…';form.querySelector('label').textContent='Your question';
 function welcome(){const p=node('p','bot','Hi! I can explain projects, engineering concepts and learning paths using LjConnect’s public knowledge. Choose a mode or try a suggested question.');thread.append(p)}
 thread.replaceChildren();welcome();
 const suggestions=()=>{const defaults=['What are Lj’s skills?','Projects','Explain gradient descent','What is SOLID?'];const context=page==='learn.html'?['Learning roadmap','Explain differentiation','What is linear algebra?']:page==='engineering.html'?['Explain SOLID','What is idempotency?','Explain API gateway']:page==='lab.html'?['Engineering lab','Explain gradient descent','Explain sorting']:page.startsWith('project-')?[askKnowledge.find(x=>x[2]===page)?.[0]||'Projects','Engineering decisions']:defaults;const choices=mode==='General AI'?['Explain how the internet works','Suggest a coding project']:mode==='Coding'?['Explain SOLID','Explain API gateway','Explain algorithms']:mode==='Learn'?['Explain differentiation','What is linear algebra?','Learning roadmap']:mode==='Portfolio'?['Skills','Projects','Interview']:context;quick.replaceChildren(...choices.map(s=>{const b=node('button','',s);b.type='button';return b}))};suggestions();
-select.addEventListener('change',()=>{mode=select.value;remoteTurns=[];lastTopic='';suggestions()});
-consent.addEventListener('change',()=>{if(!consent.checked){remoteTurns=[];version++}});
+select.addEventListener('change',()=>{mode=select.value;lastTopic='';suggestions()});
 function openChat(){if(!box.open)box.showModal();field.focus()}
 document.getElementById('ask').addEventListener('click',openChat);
 document.querySelectorAll('[data-open-chat]').forEach(b=>b.addEventListener('click',openChat));
 document.getElementById('close-chat').addEventListener('click',()=>box.close());
-function appendAnswer(answer,origin,links=[]){const wrap=node('div','bot ask-answer');wrap.append(node('span','ask-origin',origin),node('p','ask-text',answer));if(links.length){const sources=node('div','ask-sources');for(const item of links){const href=String(item.href);const a=node('a','',item.title);if(/^https:\/\//.test(href)){a.href=href;a.target='_blank';a.rel='noopener noreferrer'}else if(catalogue.some(x=>x[2]===href)||askKnowledge.some(x=>x[2]===href)){a.href=(document.body.dataset.root||'')+href;a.addEventListener('click',()=>box.close())}else continue;sources.append(a)}wrap.append(sources)}
+function appendAnswer(answer,origin,links=[]){const wrap=node('div','bot ask-answer');wrap.append(node('span','ask-origin',origin),node('p','ask-text',answer));if(links.length){const sources=node('div','ask-sources');for(const item of links){const href=String(item.href);const a=node('a','',item.title);if(/^https:\/\//.test(href)){a.href=href;a.target='_blank';a.rel='noopener noreferrer'}else if(href===ASK_ON_DEVICE||catalogue.some(x=>x[2]===href)||askKnowledge.some(x=>x[2]===href)){a.href=(document.body.dataset.root||'')+href;a.addEventListener('click',()=>box.close())}else continue;sources.append(a)}wrap.append(sources)}
  const copy=node('button','ask-tool','Copy');copy.type='button';copy.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(answer);copy.textContent='Copied'}catch{copy.textContent='Select answer to copy'}});wrap.append(copy);thread.append(wrap);thread.scrollTop=thread.scrollHeight}
 async function askQuestion(raw){
- const value=String(raw??'').slice(0,1000).trim();if(!value||busy)return;
+ const value=String(raw??'').slice(0,1000).trim();if(!value)return;
  while(thread.children.length>40)thread.firstElementChild.remove();thread.append(node('p','visitor',value));field.value='';field.focus();
  const route=askRoute(value,mode,page,lastTopic);if(route.kind==='local'){lastTopic=route.topic||lastTopic;appendAnswer(route.answer,'LjConnect · local knowledge',route.links);return}
- if(!ASK_ENDPOINT||!consent.checked){appendAnswer(ASK_ENDPOINT?'Enable external AI above to send this general question to the model provider.':'General AI is prepared but not yet connected. I can still answer questions about the portfolio and the engineering knowledge hub.','Local fallback',route.matches.map(x=>({title:x.title,href:x.href})));return}
- busy=true;const current=version;const submit=form.querySelector('button[type=submit]');submit.disabled=true;const pending=node('p','bot','Generating an answer…');thread.append(pending);thread.scrollTop=thread.scrollHeight;
- try{const messages=[...remoteTurns.slice(-4),{role:'user',content:value}];const response=await fetch(ASK_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},credentials:'omit',referrerPolicy:'no-referrer',body:JSON.stringify({mode:mode==='Auto'?'General AI':mode,messages}),signal:AbortSignal.timeout(20000)});if(!response.ok)throw Error('Unavailable');const data=await response.json();if(typeof data.answer!=='string'||!data.answer.trim())throw Error('Empty');if(current!==version)return;const answer=data.answer.slice(0,6000);remoteTurns=[...messages,{role:'assistant',content:answer.slice(0,1000)}].slice(-4);appendAnswer(answer,'External AI · '+(data.provider==='openrouter'?'OpenRouter':'Cloudflare')+' · may be inaccurate')}
- catch{if(current===version)appendAnswer('External AI is unavailable or has reached its free usage limit. Try a local portfolio or learning question.','Local fallback')}
- finally{pending.remove();busy=false;submit.disabled=false}
+ appendAnswer('This question is outside the curated portfolio knowledge. Open on-device AI to chat with a local Qwen model. Model download and WebGPU are required; no API account is needed.','On-device AI', [{title:'Open on-device AI chat',href:ASK_ON_DEVICE},...route.matches.map(x=>({title:x.title,href:x.href}))]);
 }
 form.addEventListener('submit',e=>{e.preventDefault();askQuestion(field.value)});quick.addEventListener('click',e=>{if(e.target.tagName==='BUTTON')askQuestion(e.target.textContent)});
