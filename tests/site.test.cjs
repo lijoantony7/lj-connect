@@ -58,7 +58,7 @@ test('Ask Lj retrieves public concept and roadmap information, and routes unknow
  const app=read('app.js');const reply=app.slice(0,app.indexOf('const nav='));
  const kb=app.slice(app.indexOf('const askKnowledge='),app.indexOf('const searchDialog='));
  const logic=app.slice(app.indexOf('const ASK_ENDPOINT='),app.indexOf("const box=document.getElementById('chat')"));
- const {askRoute,askKnowledge}=new Function(reply+kb+logic+'return {askRoute,askKnowledge};')();
+ const {askRoute,askKnowledge,detectAskMode}=new Function(reply+kb+logic+'return {askRoute,askKnowledge,detectAskMode};')();
  assert.equal(askKnowledge.length,84);
  const ml=askRoute('Explain differentiation','Learn','learn.html');assert.equal(ml.kind,'cloud');assert.match(ml.fallback.answer,/derivative/);assert.ok(ml.fallback.links.some(x=>x.href.startsWith('https://')));
  assert.match(askRoute('What is SOLID?','Auto','engineering.html').answer,/separation of concerns/i);
@@ -66,7 +66,19 @@ test('Ask Lj retrieves public concept and roadmap information, and routes unknow
  assert.equal(askRoute('What is the capital of France?','Auto','index.html').kind,'cloud');
  assert.equal(askRoute('Explain gradient descent','General AI','lab.html').kind,'cloud');
  assert.match(app,/const ASK_ENDPOINT="https:\/\/193\.123\.184\.111\/ask-lj\/chat";/);
- assert.match(app,/if\(!consent.checked\)/);
+ assert.doesNotMatch(app,/ask-mode|ask-consent|consent\.checked|Allow cloud AI|Chat mode/);
+ assert.match(app,/By sending, you agree/);
+ assert.match(app,/consent:true,mode:route.mode/);
+ assert.equal(detectAskMode('Ask me a C# interview question'),'Interview');
+ assert.equal(detectAskMode('Suggest an intermediate machine learning project'),'Project Advisor');
+ assert.equal(detectAskMode('Show an API gateway code example'),'Coding');
+ assert.equal(detectAskMode('Explain differentiation step by step'),'Learn');
+ assert.equal(detectAskMode('What is SOLID?'),'Auto');
+ assert.equal(detectAskMode('Dependency injection provides instances','Interview'),'Interview');
+ assert.equal(askRoute('Ask me a C# interview question',detectAskMode('Ask me a C# interview question'),'index.html').mode,'Interview');
+ assert.equal(askRoute('Where is LjConnect hosted?','Auto','index.html').kind,'local');
+ for(const file of pages){assert.match(read(file),/<textarea id="message"/);assert.match(read(file),/app\.js\?v=6/)}
+ 
 });
 test('gateway rejects malformed requests, portfolio questions, methods, and origins; disabled by default',async()=>{
  const {default:worker,validate}=await import('../ai-gateway/worker.mjs');

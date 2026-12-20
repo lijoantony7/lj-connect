@@ -27,10 +27,10 @@
 .ask-controls{display:flex;gap:6px;margin-left:auto}
 .ask-tool{font:600 12px var(--font);border:1px solid #43516d;color:var(--accent);background:#17243a;border-radius:7px;padding:5px 9px}
 .ask-tool:hover{background:#263a60}
-.ask-settings{display:flex;gap:8px 12px;align-items:center;flex-wrap:wrap;padding:10px 18px;border-bottom:1px solid var(--line);font-size:13px}
-.ask-settings select{background:#17243a;color:var(--text);border:1px solid #526382;border-radius:7px;font:inherit;padding:6px 9px}
-.ask-consent{display:flex;align-items:center;gap:5px;color:var(--muted);flex:1 1 290px}
-.ask-notice{font-size:12px;color:var(--muted);margin:0;flex-basis:100%}
+
+
+
+.ask-notice{font-size:12px;color:var(--muted);margin:0;padding:9px 18px 2px;line-height:1.45;flex-shrink:0}
 #chat .thread{flex:1;min-height:120px;max-height:52dvh;overflow:auto;padding:18px;scroll-behavior:auto}
 #chat.ask-full .thread{max-height:none}
 .ask-answer{max-width:94%;white-space:normal;overflow-wrap:anywhere}
@@ -39,4 +39,15 @@
 .ask-sources{display:flex;flex-direction:column;gap:5px;padding:7px 0 11px;font-size:13px}
 .ask-sources a{color:#b6c5ff;text-decoration:underline;text-underline-offset:3px}
 #chat .quick{flex-shrink:0}#chat form{flex-shrink:0}
-@media(max-width:520px){#chat .chat-header{padding:12px}.ask-settings{padding:9px 12px}.ask-controls{gap:4px}#chat .thread{padding:12px;max-height:43dvh}.ask-answer{max-width:100%}#chat.ask-full .thread{max-height:none}}
+@media(max-width:520px){#chat .chat-header{padding:12px}.ask-controls{gap:4px}#chat .thread{padding:12px;max-height:43dvh}.ask-answer{max-width:100%}#chat.ask-full .thread{max-height:none}}
+
+/* Single conversation composer */
+#chat{height:min(700px,calc(100dvh - 24px))}
+#chat .thread{max-height:none;min-height:0}
+#chat form#question{align-items:flex-end;border-top:0;padding:8px 18px 16px}
+#message{font:inherit;resize:vertical;min-height:64px;max-height:150px;line-height:1.4}
+#chat .ask-answer{background:#1b2840;border:1px solid #33445e;border-radius:14px;padding:12px 14px;margin:0 0 14px;width:fit-content}
+#chat .ask-answer .ask-text{background:none;padding:0;max-width:100%;width:auto}
+#chat .quick{padding:8px 18px;gap:8px}
+#chat .quick button:hover{border-color:var(--accent);background:#253957}
+@media(max-width:520px){#chat{height:calc(100dvh - 24px)}#chat .ask-notice{padding:6px 12px 0}#chat form#question{padding:8px 12px 12px}#chat .quick{padding:8px 12px;gap:5px}#chat .quick button{font-size:12px}}
